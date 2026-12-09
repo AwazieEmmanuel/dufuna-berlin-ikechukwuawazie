@@ -1,8 +1,11 @@
+
 package com.dufuna.berlin.ikechukwuawazie.model;
+
 import java.time.LocalDate;
 import java.util.Objects;
 
 public class LekkiProperty {
+
     private Long propertyId;
     private String address;
     private String type;
@@ -15,6 +18,9 @@ public class LekkiProperty {
     private String description;
     private LocalDate validFrom;
     private LocalDate validTo;
+
+    public LekkiProperty() {
+    }
 
     public Long getPropertyId() {
         return propertyId;
@@ -132,16 +138,40 @@ public class LekkiProperty {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
+
         LekkiProperty that = (LekkiProperty) o;
-        return numberOfBedrooms == that.numberOfBedrooms && numberOfSittingRooms == that.numberOfSittingRooms && numberOfKitchens == that.numberOfKitchens && numberOfBathrooms == that.numberOfBathrooms && numberOfToilets == that.numberOfToilets && Objects.equals(propertyId, that.propertyId) && Objects.equals(address, that.address) && Objects.equals(type, that.type) && Objects.equals(owner, that.owner) && Objects.equals(description, that.description) && Objects.equals(validFrom, that.validFrom) && Objects.equals(validTo, that.validTo);
+
+        return numberOfBedrooms == that.numberOfBedrooms
+                && numberOfSittingRooms == that.numberOfSittingRooms
+                && numberOfKitchens == that.numberOfKitchens
+                && numberOfBathrooms == that.numberOfBathrooms
+                && numberOfToilets == that.numberOfToilets
+                && Objects.equals(propertyId, that.propertyId)
+                && Objects.equals(address, that.address)
+                && Objects.equals(type, that.type)
+                && Objects.equals(owner, that.owner)
+                && Objects.equals(description, that.description)
+                && Objects.equals(validFrom, that.validFrom)
+                && Objects.equals(validTo, that.validTo);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(propertyId, address, type, numberOfBedrooms, numberOfSittingRooms, numberOfKitchens, numberOfBathrooms, numberOfToilets, owner, description, validFrom, validTo);
-    }
-
-    public LekkiProperty() {
+        return Objects.hash(
+                propertyId,
+                address,
+                type,
+                numberOfBedrooms,
+                numberOfSittingRooms,
+                numberOfKitchens,
+                numberOfBathrooms,
+                numberOfToilets,
+                owner,
+                description,
+                validFrom,
+                validTo
+        );
     }
 }
